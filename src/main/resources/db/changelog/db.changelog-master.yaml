@@ -1,0 +1,25 @@
+databaseChangeLog:
+  - include:
+      file: changes/001-create-player.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/002-create-ai-model.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/003-create-game-match.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/004-create-game-round.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/005-create-game-move.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/006-drop-agent-level.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/007-simplify-player-and-match.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changes/008-add-player-password.yaml
+      relativeToChangelogFile: true

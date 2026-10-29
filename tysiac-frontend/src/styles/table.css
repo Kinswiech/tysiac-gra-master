@@ -1,0 +1,408 @@
+/* --- Ekran gry: pasek informacji + stół (przeciwnik u góry, środek, Ty na dole) --- */
+.game {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: min(1100px, 100%);
+  margin: 0 auto;
+  padding: var(--space-3);
+}
+
+.game__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  color: var(--ivory);
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-5);
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.status div {
+  display: flex;
+  gap: 6px;
+  align-items: baseline;
+}
+
+.status dt {
+  opacity: 0.6;
+}
+
+.status dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.status__trump--red {
+  color: #ff8a8a;
+}
+
+.game__tools {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.tool-btn {
+  padding: 4px 12px;
+  background: transparent;
+  color: var(--ivory);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.tool-btn:hover,
+.tool-btn[aria-pressed='true'] {
+  border-color: var(--ivory);
+}
+
+.tool-btn--quiet {
+  border-color: transparent;
+  opacity: 0.7;
+}
+
+.table {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: calc(100vh - 140px);
+  padding: var(--space-4);
+  color: var(--ivory);
+  background: var(--felt);
+  border-radius: 16px;
+}
+
+/* Miejsca graczy */
+.seat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  align-self: center;
+  max-width: 100%;
+}
+
+.seat__info {
+  display: flex;
+  gap: var(--space-4);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.seat__name {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  font-weight: 600;
+}
+
+.seat__score {
+  font-variant-numeric: tabular-nums;
+  opacity: 0.85;
+}
+
+.seat--me {
+  padding: var(--space-2) var(--space-3);
+  border-radius: 12px;
+  border: 1px solid transparent;
+}
+
+.seat--me .seat__info {
+  align-self: stretch;
+}
+
+.seat--me.seat--turn {
+  border-color: rgba(241, 201, 75, 0.7);
+}
+
+.opponent__cards {
+  display: flex;
+  gap: 4px;
+  min-height: 61px;
+}
+
+.turn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f1c94b;
+}
+
+.table__center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+@media (max-width: 700px) {
+  .game {
+    padding: var(--space-1);
+  }
+
+  .table {
+    padding: var(--space-3);
+  }
+
+  .opponent__cards {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .musiki {
+    gap: var(--space-3);
+  }
+}
+
+/* --- Nakładka: panel wysuwany z prawej nad stołem --- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.overlay__backdrop {
+  position: absolute;
+  inset: 0;
+  border: none;
+  padding: 0;
+  background: rgba(0, 0, 0, 0.35);
+  cursor: default;
+}
+
+.overlay__panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 100%);
+  height: 100%;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: -8px 0 24px rgba(0, 0, 0, 0.25);
+  animation: overlay-in 140ms ease-out;
+  outline: none;
+}
+
+@keyframes overlay-in {
+  from {
+    transform: translateX(16px);
+    opacity: 0;
+  }
+}
+
+.overlay__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+
+.overlay__tabs {
+  display: flex;
+  gap: var(--space-1);
+  flex: 1;
+}
+
+.overlay__tab {
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  padding: 6px 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.overlay__tab[aria-selected='true'] {
+  color: var(--ink);
+  box-shadow: inset 0 -2px 0 var(--felt);
+}
+
+.overlay__close {
+  background: none;
+  border: none;
+  color: var(--ink-soft);
+  font-size: 1.5rem;
+  line-height: 1;
+  padding: 0 6px;
+  cursor: pointer;
+}
+
+.overlay__body {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-4);
+}
+
+.musiki {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.musik {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px dashed var(--brass-soft);
+  border-radius: 12px;
+}
+
+.musik__label {
+  font-size: 0.875rem;
+}
+
+.musik__cards {
+  display: flex;
+  gap: 6px;
+}
+
+.musik--taken {
+  border-style: solid;
+  border-color: var(--brass);
+}
+
+.musik--dead {
+  opacity: 0.45;
+}
+
+.trick {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+}
+
+.trick__cards {
+  display: flex;
+  gap: var(--space-5);
+}
+
+.trick__winner {
+  margin: 0;
+  font-weight: 600;
+  color: #f1dca6;
+}
+
+.trick--done .trick__cards {
+  animation: trick-leave 1.6s ease-in forwards;
+}
+
+/* lewa chwilę leży na stole, potem schodzi */
+@keyframes trick-leave {
+  0%,
+  75% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(0.92);
+  }
+}
+
+.trick__empty {
+  opacity: 0.8;
+}
+
+.trick__card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.8125rem;
+}
+
+
+
+/* Panel decyzji: na suknie, ale czytelny jak karteczka */
+.panel {
+  align-self: center;
+  width: min(520px, 100%);
+  padding: var(--space-3) var(--space-4);
+  background: rgba(0, 0, 0, 0.18);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.round-score {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-5);
+  margin: 0 auto var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.panel__title {
+  font-size: 1.125rem;
+  margin: 0 0 var(--space-2);
+  color: #f1dca6;
+}
+
+.panel__hint {
+  margin: 0 auto var(--space-3);
+  font-size: 0.9375rem;
+}
+
+.panel__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  align-items: center;
+}
+
+.panel--quiet {
+  background: none;
+  border-color: transparent;
+  padding: var(--space-2);
+  margin: 0 auto;
+}
+
+.panel .btn--ghost {
+  color: var(--ivory);
+}
+
+.panel .btn--round {
+  background: transparent;
+  color: var(--ivory);
+  border-color: var(--brass-soft);
+}
+
+.amount {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.amount__value {
+  min-width: 3.5ch;
+  font-family: var(--font-card);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #f1dca6;
+}
+
+.table .error-banner {
+  align-self: center;
+}

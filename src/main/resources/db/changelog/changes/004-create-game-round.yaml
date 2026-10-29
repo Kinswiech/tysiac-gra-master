@@ -1,0 +1,101 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-game-round
+      author: kinga.swiechowicz
+      comment: Rozliczone rozdania z rozbiciem punktów
+      changes:
+        - createTable:
+            tableName: game_round
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_game_round
+              - column:
+                  name: match_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_game_round_match
+                    references: game_match(id)
+                    deleteCascade: true
+              - column:
+                  name: round_number
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: dealer
+                  type: VARCHAR(10)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: bidder
+                  type: VARCHAR(10)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: contract
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: contract_made
+                  type: BOOLEAN
+                  constraints:
+                    nullable: false
+              - column:
+                  name: human_card_points
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: human_meld_points
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: agent_card_points
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: agent_meld_points
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: human_delta
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: agent_delta
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: human_score_after
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: agent_score_after
+                  type: INT
+                  constraints:
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+        - addUniqueConstraint:
+            tableName: game_round
+            columnNames: match_id, round_number
+            constraintName: uq_game_round_match_number

@@ -1,0 +1,113 @@
+/* Karty: kość słoniowa, figura w narożnikach, duży symbol koloru na środku */
+.card {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--card-w);
+  height: calc(var(--card-w) * 1.45);
+  background: var(--ivory);
+  border: 1px solid #d8d2c2;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-card);
+  color: var(--ink);
+  padding: 0;
+  flex-shrink: 0;
+  transition: transform 120ms ease-out;
+}
+
+.card--sm {
+  --card-w: 42px;
+}
+
+.card--md {
+  --card-w: 58px;
+}
+
+.card--lg {
+  --card-w: 72px;
+}
+
+.card--red {
+  color: var(--suit-red);
+}
+
+.card__corner {
+  position: absolute;
+  top: 4px;
+  left: 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+  font-weight: 700;
+  font-size: calc(var(--card-w) * 0.24);
+}
+
+.card__corner--bottom {
+  top: auto;
+  left: auto;
+  bottom: 4px;
+  right: 5px;
+  transform: rotate(180deg);
+}
+
+.card__suit {
+  font-size: 0.85em;
+}
+
+.card__pip {
+  font-size: calc(var(--card-w) * 0.55);
+  line-height: 1;
+}
+
+.card--sm .card__corner--bottom {
+  display: none;
+}
+
+.card--back {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 5px, rgba(255, 255, 255, 0.08) 5px 10px),
+    #6b1d24;
+  border: 3px solid var(--ivory);
+}
+
+.card--playable {
+  cursor: pointer;
+  transform: translateY(-10px);
+  box-shadow: 0 0 0 2px var(--brass), var(--shadow-card);
+}
+
+.card--playable:hover {
+  transform: translateY(-18px);
+}
+
+.card--dimmed {
+  filter: grayscale(0.4) brightness(0.72);
+}
+
+.card--selected {
+  transform: translateY(-26px);
+  box-shadow: 0 0 0 3px var(--suit-red), var(--shadow-card);
+}
+
+.hand {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  list-style: none;
+  margin: 0;
+  padding: 26px 0 0;
+}
+
+@media (max-width: 700px) {
+  .hand .card--lg {
+    --card-w: 50px;
+  }
+
+  .hand {
+    row-gap: 20px;
+  }
+}

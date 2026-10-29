@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-drop-agent-level
+      author: kinga.swiechowicz
+      comment: Gracz zawsze gra z agentem PPO - kolumna poziomu trudności jest zbędna (model zapisany w ai_model_id)
+      preConditions:
+        - onFail: MARK_RAN
+        - columnExists:
+            tableName: game_match
+            columnName: agent_level
+      changes:
+        - dropColumn:
+            tableName: game_match
+            columnName: agent_level

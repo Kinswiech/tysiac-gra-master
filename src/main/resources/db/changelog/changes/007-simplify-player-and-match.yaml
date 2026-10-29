@@ -1,0 +1,27 @@
+databaseChangeLog:
+  - changeSet:
+      id: 007-drop-analysis-mode
+      author: kinga.swiechowicz
+      comment: Aplikacja nie ma trybu analizy - zbędna kolumna
+      preConditions:
+        - onFail: MARK_RAN
+        - columnExists:
+            tableName: game_match
+            columnName: analysis_mode
+      changes:
+        - dropColumn:
+            tableName: game_match
+            columnName: analysis_mode
+  - changeSet:
+      id: 007-drop-player-guest
+      author: kinga.swiechowicz
+      comment: Gracz wchodzi zawsze po nicku - bez kont gościa
+      preConditions:
+        - onFail: MARK_RAN
+        - columnExists:
+            tableName: player
+            columnName: guest
+      changes:
+        - dropColumn:
+            tableName: player
+            columnName: guest

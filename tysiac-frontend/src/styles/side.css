@@ -1,0 +1,122 @@
+/* --- Zawartość nakładki: tabela wyników i lewy rozdania --- */
+.empty {
+  color: var(--ink-soft);
+  font-size: 0.9375rem;
+}
+
+/* Tabela wyników w stylu kurnika: kto grał, punkty za rozdanie, stan */
+.scores {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9375rem;
+}
+
+.scores caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: var(--space-2);
+}
+
+.scores th,
+.scores td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #eef0ec;
+  text-align: right;
+}
+
+.scores thead th {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+}
+
+.scores th:first-child,
+.scores td:nth-child(2),
+.scores thead th:nth-child(2) {
+  text-align: left;
+}
+
+.scores tbody th {
+  font-weight: 400;
+  color: var(--ink-soft);
+}
+
+.scores__made {
+  color: var(--felt);
+}
+
+.scores__failed {
+  color: var(--danger);
+}
+
+.scores__delta {
+  font-weight: 600;
+}
+
+.scores__total {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--ink-soft);
+}
+
+.scores tfoot th,
+.scores tfoot td {
+  border-bottom: none;
+  border-top: 2px solid var(--ink);
+  font-weight: 700;
+}
+
+.scores__empty {
+  text-align: center !important;
+  color: var(--ink-soft);
+}
+
+.scores__barrel {
+  color: var(--danger);
+}
+
+/* Lewy rozdania - najnowsza na górze */
+.tricks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.tricks__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid #eef0ec;
+}
+
+.tricks__number {
+  width: 2ch;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.tricks__card {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  font-size: 0.6875rem;
+  color: var(--ink-soft);
+}
+
+.tricks__result {
+  font-size: 0.875rem;
+}
+
+.tricks__points {
+  margin-left: 6px;
+  color: var(--ink-soft);
+}
+
+.tricks__meld {
+  display: block;
+  font-weight: 600;
+}

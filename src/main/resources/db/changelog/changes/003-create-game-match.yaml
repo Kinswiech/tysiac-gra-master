@@ -1,0 +1,96 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-create-game-match
+      author: kinga.swiechowicz
+      comment: Partie do 1000 pkt (człowiek vs agent)
+      changes:
+        - createTable:
+            tableName: game_match
+            columns:
+              - column:
+                  name: id
+                  type: BIGINT
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    primaryKeyName: pk_game_match
+              - column:
+                  name: player_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_game_match_player
+                    references: player(id)
+                    deleteCascade: true
+              - column:
+                  name: ai_model_id
+                  type: BIGINT
+                  constraints:
+                    nullable: true
+                    foreignKeyName: fk_game_match_ai_model
+                    references: ai_model(id)
+              - column:
+                  name: agent_level
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: agent_name
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: status
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: human_score
+                  type: INT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: agent_score
+                  type: INT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: winner
+                  type: VARCHAR(10)
+              - column:
+                  name: rounds_played
+                  type: INT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false
+              - column:
+                  name: analysis_mode
+                  type: BOOLEAN
+                  defaultValueBoolean: false
+                  constraints:
+                    nullable: false
+              - column:
+                  name: finished_at
+                  type: TIMESTAMP
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  constraints:
+                    nullable: false
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+        - createIndex:
+            tableName: game_match
+            indexName: idx_game_match_player
+            columns:
+              - column:
+                  name: player_id
+        - createIndex:
+            tableName: game_match
+            indexName: idx_game_match_status
+            columns:
+              - column:
+                  name: status
